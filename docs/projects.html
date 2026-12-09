@@ -7,6 +7,10 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <style>
+    #projects {
+      scroll-margin-top: 1rem;
+    }
+
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background-color: #f5f5f5;
@@ -404,9 +408,11 @@
     </a>
   </section>
 
-  <div class="projects-grid" id="projectsGrid">
-    <div class="loading">Loading your projects from GitHub...</div>
-  </div>
+  <section id="projects" aria-label="Project list">
+    <div class="projects-grid" id="projectsGrid">
+      <div class="loading">Loading your projects from GitHub...</div>
+    </div>
+  </section>
 
   <div class="view-all-container">
     <a href="https://github.com/equicktruth-ctrl?tab=repositories" target="_blank" class="view-all-btn">
@@ -572,6 +578,17 @@
           updateIcon();
         });
       }
+    });
+
+    function revealProjects() {
+      if (window.location.hash !== "#projects") return;
+      const projectList = document.getElementById("projects");
+      if (!projectList) return;
+      projectList.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    window.addEventListener("load", function () {
+      window.setTimeout(revealProjects, 60);
     });
   </script>
 </body>
