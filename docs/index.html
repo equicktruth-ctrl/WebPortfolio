@@ -160,29 +160,29 @@
 
     /* Work */
     .work { background: var(--surface); border-block: 1px solid var(--line); }
-    .case { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding-block: 1.5rem; }
-    .case + .case { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 2.5rem; }
-    .case.flip .case-media { order: 2; }
-    .case h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom: .4rem; }
-    .case .kicker { color: var(--accent); font-weight: 650; font-size: .92rem; margin-bottom: .9rem; display: block; }
-    .case p { color: var(--muted); }
-    .case ul { margin: 1rem 0 0; padding-left: 1.2rem; color: var(--text); }
-    .case li { margin-bottom: .35rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
-    .tags li { font-size: .82rem; font-weight: 600; padding: .2rem .65rem; border-radius: 6px; background: var(--brand-soft); color: var(--brand-strong); margin: 0; }
-    body.dark-mode .tags li { color: var(--brand-strong); }
-    .case .cta-row { margin-top: 1.4rem; }
-    .df-tile {
-      aspect-ratio: 8 / 5; border-radius: var(--radius); box-shadow: var(--shadow);
-      background:
-        radial-gradient(circle at 80% 15%, rgba(120, 99, 255, .55), transparent 45%),
-        radial-gradient(circle at 15% 90%, rgba(11, 122, 90, .45), transparent 45%),
-        linear-gradient(145deg, #12122e, #1d1646);
-      display: grid; place-items: center; text-align: center; color: #fff; padding: 1.5rem; border: 1px solid var(--line);
+    .work-grid {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-columns: 1fr; gap: 1.25rem;
     }
-    .df-tile img { width: 76px; height: 76px; border-radius: 18px; margin: 0 auto 1rem; }
-    .df-tile strong { display: block; font-size: clamp(1.6rem, 3.4vw, 2.2rem); letter-spacing: -0.02em; }
-    .df-tile span { color: #cfcaf5; font-size: 1rem; }
+    @media (min-width: 760px) {
+      .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1040px) {
+      .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .work-card {
+      display: flex; flex-direction: column; height: 100%;
+      background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .work-shot { display: block; line-height: 0; }
+    .work-shot img { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: top center; }
+    .work-card-body { display: flex; flex-direction: column; gap: .75rem; padding: 1.1rem 1.15rem 1.25rem; flex: 1; }
+    .work-card h3 { font-size: 1.25rem; }
+    .work-card p { color: var(--muted); }
+    .work-card .cta-row { margin-top: auto; flex-direction: column; align-items: stretch; }
+    .work-card .btn { width: 100%; }
+    .code-link { align-self: center; font-weight: 650; }
     .more-work { margin-top: 2rem; text-align: center; color: var(--muted); }
 
     /* Services */
@@ -247,8 +247,7 @@
     footer a:hover { color: var(--brand); }
 
     @media (max-width: 900px) {
-      .hero-grid, .case, .about-grid, .contact-grid { grid-template-columns: 1fr; }
-      .case.flip .case-media { order: 0; }
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
       .about-grid .portrait { max-width: 300px; }
       .menu-btn { display: inline-grid; }
       .nav {
@@ -335,57 +334,65 @@
           <p>Hand-coded in HTML, CSS and JavaScript. Fast to load, easy to read on a phone, and simple to keep up to date.</p>
         </div>
 
-        <article class="case" aria-labelledby="case-it">
-          <div class="case-media">
-            <figure class="browser">
-              <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Intuitive Therapy · Our Space gallery</span></div>
-              <img src="assets/work-intuitive-therapy-space.jpg" width="1200" height="750" loading="lazy" alt="The Our Space photo gallery on the Intuitive Therapy contact page, showing eight photos of the office and waiting rooms." />
-            </figure>
-          </div>
-          <div>
-            <span class="kicker">Client website · Therapy practice, Longwood, FL</span>
-            <h3 id="case-it">Intuitive Therapy</h3>
-            <p>A warm, professional website for a therapy practice, built so new clients can learn about the work and book a consultation without hunting for the details.</p>
-            <ul>
-              <li>Multi-page site: Home, About, Services, Testimonials, and Events &amp; Blog</li>
-              <li>Consultation and call buttons in the header and on key pages</li>
-              <li>Office photo gallery and a layout that reads well on phones</li>
-              <li>I designed it, built it, and keep it updated</li>
-            </ul>
-            <ul class="tags" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
-            <div class="cta-row">
-              <a class="btn small" href="https://equicktruth-ctrl.github.io/intuitive-therapy/" target="_blank" rel="noopener noreferrer">Visit the live site <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-              <a class="btn small secondary" href="https://github.com/equicktruth-ctrl/intuitive-therapy" target="_blank" rel="noopener noreferrer">View the code</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="case flip" aria-labelledby="case-df">
-          <div class="case-media">
-            <div class="df-tile" role="img" aria-label="DevForge IT logo and name">
-              <div>
-                <img src="assets/logo_darkmode_onheader.png" alt="" width="76" height="76" loading="lazy" />
-                <strong>DevForge IT</strong>
-                <span>Websites &amp; IT help for small businesses</span>
+        <ul class="work-grid">
+          <li>
+            <article class="work-card" aria-labelledby="work-intuitive">
+              <a class="work-shot" href="https://equicktruth-ctrl.github.io/intuitive-therapy/" target="_blank" rel="noopener noreferrer">
+                <picture>
+                  <source type="image/webp" srcset="assets/work-intuitive-therapy-home.webp" />
+                  <img src="assets/work-intuitive-therapy-home.jpg" width="1200" height="750" loading="lazy" alt="Homepage of the Intuitive Therapy website, with a Longwood, Florida headline and a portrait." />
+                </picture>
+                <span class="sr-only">Intuitive Therapy live site (opens in a new tab)</span>
+              </a>
+              <div class="work-card-body">
+                <h3 id="work-intuitive">Intuitive Therapy</h3>
+                <p>Therapy practice site in Longwood, FL, with pages for services and how to get in touch.</p>
+                <div class="cta-row">
+                  <a class="btn" href="https://equicktruth-ctrl.github.io/intuitive-therapy/" target="_blank" rel="noopener noreferrer">Visit live site <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                  <a class="code-link" href="https://github.com/equicktruth-ctrl/intuitive-therapy" target="_blank" rel="noopener noreferrer">View code<span class="sr-only"> (opens in a new tab)</span></a>
+                </div>
               </div>
-            </div>
-          </div>
-          <div>
-            <span class="kicker">My business · Small-business web &amp; IT services</span>
-            <h3 id="case-df">DevForge IT</h3>
-            <p>The site for my own business: plain-language pages on services, experience and what I offer small teams across Central Florida and remote clients.</p>
-            <ul>
-              <li>Written for non-technical business owners</li>
-              <li>Practical resources such as security tips and website tune-up guides</li>
-              <li>Light and dark mode, mobile-friendly layout</li>
-            </ul>
-            <ul class="tags" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
-            <div class="cta-row">
-              <a class="btn small" href="https://equicktruth-ctrl.github.io/devforge-msp-site/" target="_blank" rel="noopener noreferrer">Visit the live site <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-              <a class="btn small secondary" href="https://github.com/equicktruth-ctrl/devforge-msp-site" target="_blank" rel="noopener noreferrer">View the code</a>
-            </div>
-          </div>
-        </article>
+            </article>
+          </li>
+          <li>
+            <article class="work-card" aria-labelledby="work-devforge">
+              <a class="work-shot" href="https://equicktruth-ctrl.github.io/devforge-msp-site/" target="_blank" rel="noopener noreferrer">
+                <picture>
+                  <source type="image/webp" srcset="assets/work-devforge.webp" />
+                  <img src="assets/work-devforge.jpg" width="1200" height="750" loading="lazy" alt="DevForge IT homepage below the banner, showing services for small businesses in Central Florida." />
+                </picture>
+                <span class="sr-only">DevForge IT live site (opens in a new tab)</span>
+              </a>
+              <div class="work-card-body">
+                <h3 id="work-devforge">DevForge IT</h3>
+                <p>Small-business site for websites, IT support, and cybersecurity help in Central Florida and for remote clients.</p>
+                <div class="cta-row">
+                  <a class="btn" href="https://equicktruth-ctrl.github.io/devforge-msp-site/" target="_blank" rel="noopener noreferrer">Visit live site <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                  <a class="code-link" href="https://github.com/equicktruth-ctrl/devforge-msp-site" target="_blank" rel="noopener noreferrer">View code<span class="sr-only"> (opens in a new tab)</span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="work-card" aria-labelledby="work-bwt">
+              <a class="work-shot" href="https://bodyworktherapies.org/" target="_blank" rel="noopener noreferrer">
+                <picture>
+                  <source type="image/webp" srcset="assets/work-body-work-therapies.webp" />
+                  <img src="assets/work-body-work-therapies.jpg" width="1200" height="750" loading="lazy" alt="Homepage of the Body Work Therapies website, with a wellness headline and an English/Spanish language button." />
+                </picture>
+                <span class="sr-only">Body Work Therapies live site (opens in a new tab)</span>
+              </a>
+              <div class="work-card-body">
+                <h3 id="work-bwt">Body Work Therapies</h3>
+                <p>Bilingual English/Spanish site for a bodywork and wellness practice.</p>
+                <div class="cta-row">
+                  <a class="btn" href="https://bodyworktherapies.org/" target="_blank" rel="noopener noreferrer">Visit live site <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                  <a class="code-link" href="https://github.com/equicktruth-ctrl/Body-Work-Therapies" target="_blank" rel="noopener noreferrer">View code<span class="sr-only"> (opens in a new tab)</span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
 
         <p class="more-work">More builds and experiments are on my <a href="projects.html">Projects page</a> and <a href="https://github.com/equicktruth-ctrl" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
       </div>
