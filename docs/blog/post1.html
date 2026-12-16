@@ -1,104 +1,200 @@
-  <div class="blog-container">
-    <h1>How I Built My Portfolio</h1>
-    <small>Published: October 29, 2025 (continually improved since)</small>
-    <hr>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How I built this portfolio | Erik Vigorito</title>
+  <meta name="description" content="How I built this portfolio: the pages, the website-first home page, light and dark mode, and how the site is hosted." />
+  <link rel="icon" href="../assets/logo_lightmode_onheader.png" type="image/png" />
+  <style>
+    :root {
+      --bg: #f7f7fb; --surface: #ffffff; --surface-2: #f0effa; --text: #14142b; --muted: #52526b;
+      --line: #e2e2ee; --brand: #4f2fd6; --brand-strong: #3a1fb3; --brand-soft: #ece8ff;
+      --on-brand: #ffffff; --shadow: 0 1px 2px rgba(20, 20, 43, .06), 0 12px 32px rgba(20, 20, 43, .08); --radius: 16px;
+    }
+    body.dark-mode {
+      --bg: #0e0f1c; --surface: #171830; --surface-2: #1d1f3a; --text: #eeeefb; --muted: #a9a9c6;
+      --line: #2b2d4d; --brand: #9b86ff; --brand-strong: #b9a9ff; --brand-soft: #25235a; --on-brand: #100d2b;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1.0625rem; line-height: 1.65; color: var(--text); background: var(--bg);
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--brand); text-underline-offset: 3px; }
+    a:hover { color: var(--brand-strong); }
+    h1, h2, h3 { line-height: 1.2; letter-spacing: -0.02em; margin: 0; }
+    p { margin: 0; }
+    :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+    .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--brand); color: var(--on-brand); padding: .6rem 1rem; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    .skip-link:focus { top: 1rem; color: var(--on-brand); }
+    .wrap { width: min(760px, 100% - 2.5rem); margin-inline: auto; }
+    .site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+    .header-inner { width: min(1120px, 100% - 2.5rem); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 68px; }
+    .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--text); font-weight: 750; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; }
+    .brand small { display: block; font-weight: 500; color: var(--muted); font-size: .78rem; line-height: 1.1; }
+    .brand:hover { color: var(--text); }
+    .nav { display: flex; align-items: center; gap: .25rem; }
+    .nav a.link { color: var(--text); text-decoration: none; font-weight: 550; font-size: .98rem; padding: .5rem .75rem; border-radius: 8px; }
+    .nav a.link:hover { background: var(--brand-soft); color: var(--brand-strong); }
+    .nav-tools { display: flex; align-items: center; gap: .5rem; }
+    .icon-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 1.1rem; cursor: pointer; display: inline-grid; place-items: center; }
+    .icon-btn:hover { background: var(--brand-soft); }
+    .menu-btn { display: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .75rem 1.4rem; border-radius: 999px; font: inherit; font-weight: 650; text-decoration: none; border: 2px solid var(--brand); background: var(--brand); color: var(--on-brand); }
+    .btn:hover { background: var(--brand-strong); border-color: var(--brand-strong); color: var(--on-brand); }
+    .btn.secondary { background: transparent; color: var(--brand); }
+    .btn.secondary:hover { background: var(--brand-soft); color: var(--brand-strong); }
+    article { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+    article h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); font-weight: 800; }
+    .meta { margin-top: .8rem; color: var(--muted); }
+    article h2 { font-size: 1.35rem; margin-top: 2.1rem; }
+    article p, article li { color: var(--text); }
+    article p + p, article h2 + p, article ul { margin-top: .8rem; }
+    article ul { padding-left: 1.2rem; }
+    article li + li { margin-top: .35rem; }
+    code { font-size: .95em; }
+    .back { margin-top: 2rem; }
+    footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+    .footer-inner { width: min(1120px, 100% - 2.5rem); margin-inline: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--brand); }
+    @media (max-width: 900px) {
+      .menu-btn { display: inline-grid; }
+      .nav { display: none; position: absolute; left: 0; right: 0; top: 68px; flex-direction: column; align-items: stretch; background: var(--bg); border-bottom: 1px solid var(--line); padding: .75rem 1.25rem 1.25rem; }
+      .nav.open { display: flex; }
+      .nav a.link { padding: .8rem .75rem; font-size: 1.05rem; }
+      .header-cta { display: none; }
+    }
+    @media (max-width: 520px) {
+      .brand small { display: none; }
+      .back .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Erik Vigorito, DevForge IT, home">
+        <img id="mode-logo" src="../assets/logo_lightmode_onheader.png" alt="" width="38" height="38" />
+        <span>Erik Vigorito<small>DevForge IT</small></span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a class="link" href="../index.html#work">Work</a>
+        <a class="link" href="../index.html#services">Services</a>
+        <a class="link" href="../index.html#about">About</a>
+        <a class="link" href="../skills.html">Skills</a>
+        <a class="link" href="../experience.html">Experience</a>
+        <a class="link" href="../projects.html">Projects</a>
+        <a class="link" href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-tools">
+        <a class="btn secondary header-cta" href="../index.html#contact" style="min-height:40px;padding:.45rem 1.1rem;">Hire me</a>
+        <button id="mode-toggle" class="icon-btn" type="button" aria-label="Toggle light and dark mode"><span class="icon" aria-hidden="true">☀️</span></button>
+        <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true">☰</span></button>
+      </div>
+    </div>
+  </header>
 
-    <h3>Step 1: Clarifying the purpose</h3>
-    <p>
-      Before writing a single line of code, I defined what this portfolio needed to do: clearly present my operations
-      leadership and IT experience, highlight certifications and technical skills, and make it effortless for
-      recruiters to contact me or download my resume. Having that focus early on kept every design decision intentional
-      instead of random.
-    </p>
+  <main id="main">
+    <article>
+      <div class="wrap">
+        <span class="eyebrow">Blog</span>
+        <h1>How I built this portfolio</h1>
+        <p class="meta"><time datetime="2025-10-29">October 29, 2025</time></p>
 
-    <h3>Step 2: Choosing tools and workflow</h3>
-    <p>
-      I built the site with a straightforward stack: HTML, CSS, and a bit of JavaScript, edited in Visual Studio Code.
-      Git handled version control, GitHub hosted the code, and GitHub Pages now serves the live site. This setup keeps
-      costs low, performance high, and deployments as simple as <code>git push</code>.
-    </p>
+        <h2>Step 1: Clarifying the purpose</h2>
+        <p>Before I touched the markup, I decided what the site had to do. It is the public front for DevForge IT: a website and IT business for small businesses and for individuals who need a site. The home page has to make that offer obvious. Experience and skills stay available for anyone who also wants the IT background, but they are not the first screen.</p>
+        <p>That decision drives the information architecture. The hero, the featured-work grid, and the service cards are the primary path. The bio, this case study, and the contact block sit further down the same page instead of competing with the offer.</p>
 
-    <h3>Step 3: Structuring pages and assets</h3>
-    <p>
-      A clean structure makes updates much easier. I created separate pages for the homepage, projects, skills,
-      experience, and blog, with shared navigation across all of them. Images and documents, like my resume and profile
-      pictures, live in an <code>assets/</code> folder so paths stay consistent and easy to manage.
-    </p>
+        <h2>Step 2: Choosing the stack and the workflow</h2>
+        <p>The pages are static HTML, CSS, and vanilla JavaScript. There is no framework and no build step that compiles the pages. I edit the files in Visual Studio Code. Git is the version control system: each commit is a checkpoint I can inspect or revert. The repository lives on GitHub.</p>
+        <p>The live site is the Netlify deployment at erikcloudportal.netlify.app. Netlify runs continuous deployment from the repository, and each pull request gets its own deploy preview. The same <code>docs/</code> directory is also the GitHub Pages source, published from <code>main</code> at equicktruth-ctrl.github.io/WebPortfolio. GitHub Pages only serves those static files. Anything that needs a serverless function exists only on the Netlify deployment.</p>
 
-    <h3>Step 4: Designing the homepage hero</h3>
-    <p>
-      The hero section introduces who I am in a single glance: name, headline, contact info, and clear calls to action
-      such as “Download Resume” and “Contact Me.” A gradient header, centered layout, and profile image help the page
-      feel modern without relying on heavy frameworks.
-    </p>
+        <h2>Step 3: Structuring pages and assets</h2>
+        <p>Everything a visitor loads is under <code>docs/</code>, which keeps the published tree separate from the Node tooling at the repository root.</p>
+        <ul>
+          <li><code>index.html</code> is the home page: hero, featured work, services, bio, this case study card, the contact form, and the question widget.</li>
+          <li><code>projects.html</code> is the client-side GitHub repository browser.</li>
+          <li><code>skills.html</code> and <code>experience.html</code> hold certifications, tools, and work history.</li>
+          <li><code>blog/post1.html</code> is this page. Because it sits one directory down, its asset and page URLs are prefixed with <code>../</code>.</li>
+          <li><code>assets/</code> holds the screenshots, <code>logo_lightmode_onheader.png</code>, <code>logo_darkmode_onheader.png</code>, the profile photo, and <code>resume.pdf</code>.</li>
+        </ul>
+        <p>Outside that folder, <code>netlify/functions/ask.js</code> is the serverless function the question box calls. <code>server.js</code> is a local Express server started with <code>npm start</code>. The published pages do not call it.</p>
 
-    <h3>Step 5: Breaking content into focused pages</h3>
-    <p>
-      Instead of cramming everything onto one long page, I split content into logical sections:
-    </p>
-    <ul>
-      <li><strong>Experience:</strong> a dedicated page for my professional history with clear bullet points.</li>
-      <li><strong>Skills & Certifications:</strong> a separate skills page that groups technologies, tools, and
-        certifications in a visual grid.</li>
-      <li><strong>Projects:</strong> a projects page that combines a hand-written case study with live data from my
-        GitHub repositories.</li>
-    </ul>
-    <p>
-      This layout makes it easier for recruiters to jump straight to what they care about most.
-    </p>
+        <h2>Step 4: Designing the website-first hero</h2>
+        <p>The hero is a CSS grid, <code>.hero-grid</code>, at <code>1.05fr 0.95fr</code>. The left column is the copy. The headline is “Modern websites for small businesses.” The lead says I design and build mobile-friendly websites and also handle the IT that slows a small team down. Three controls sit in a flex row: “Start a project” is a <code>mailto:</code> link to devforge.cloudportal@gmail.com, “Call” is a <code>tel:</code> link, and “See my work” is an in-page anchor to <code>#work</code>.</p>
+        <p>The right column is a figure that frames a screenshot of the Intuitive Therapy homepage. At the <code>max-width: 900px</code> breakpoint the grid collapses to one column, and under <code>520px</code> those buttons stretch to full width so they stay tappable.</p>
 
-    <h3>Step 6: Building the projects page with GitHub data</h3>
-    <p>
-      The projects page does two things: it features this case study at the top and then loads my repositories from
-      GitHub using their public API. Cards show the project name, description, language, and a quick link to view the
-      repo. Sorting options, like “Recently Updated,” help surface the most relevant work.
-    </p>
+        <h2>Step 5: The featured work grid, services, and bio</h2>
+        <p>Featured work is a <code>.work-grid</code>. It is one column by default, two columns from <code>760px</code>, and three columns from <code>1040px</code>. Each card is a flex column: a screenshot on top, then the name, a one-line description, a “Visit live site” link with <code>target="_blank"</code> and <code>rel="noopener noreferrer"</code>, and a “View code” link where there is a public repository. The screenshots use a <code>&lt;picture&gt;</code> element so the browser can take the WebP and fall back to the JPEG. The three live sites are Intuitive Therapy, DevForge IT, and Body Work Therapies.</p>
+        <p>Under that, the services section is another grid, <code>repeat(auto-fit, minmax(240px, 1fr))</code>, with website design first, then email and Microsoft 365, Wi-Fi and security, and remote support. The bio is a two-column grid that drops to one column at <code>900px</code>, with the portrait, the short introduction, education, and links to the resume, experience, skills, and LinkedIn.</p>
 
-    <h3>Step 7: Contact options that fit how people actually reach out</h3>
-    <p>
-      Instead of a heavy backend, I kept contact simple and flexible. Visitors can email me directly with a mailto
-      link, fill out a small form that opens their email client with details pre-filled, or message me on LinkedIn.
-      This approach keeps my API keys and infrastructure minimal while still giving recruiters multiple ways to connect.
-    </p>
+        <h2>Step 6: The projects page and the GitHub REST API</h2>
+        <p><code>projects.html</code> does not ship a hardcoded list of repositories. On load it <code>fetch</code>es <code>https://api.github.com/users/equicktruth-ctrl/repos?sort=updated&amp;per_page=100</code> from the browser. The JSON is filtered in page script before anything is rendered: a <code>HIDDEN_REPOS</code> array is compared with <code>repo.name.toLowerCase()</code>, and one repository is dropped from the array. The page never writes that name into the DOM and never links to it.</p>
+        <p>What remains is mapped into cards showing the repository name, description, primary language, star count, fork count, up to three topics, and <code>html_url</code>. A <code>&lt;select&gt;</code> re-sorts the in-memory array by <code>updated_at</code>, <code>stargazers_count</code>, or <code>name</code> without another network request. The card grid uses <code>repeat(auto-fill, minmax(350px, 1fr))</code> and falls back to a single column under <code>768px</code>.</p>
 
-    <h3>Step 8: The “Ask Me Anything” experiment</h3>
-    <p>
-      On the Netlify deployment of this site, I added an experimental “Ask Me Anything” widget powered by a serverless
-      function and the Perplexity API. The function sits behind the scenes, safely handling the API key and returning
-      answers. Because GitHub Pages is purely static hosting and doesn’t support serverless functions, that feature is
-      intentionally disabled on the GitHub Pages version to avoid exposing sensitive keys.
-    </p>
+        <h2>Step 7: A contact form that prefills email</h2>
+        <p>There is no form backend. The home page form’s <code>action</code> is a <code>mailto:</code> URL, and the submit handler calls <code>preventDefault</code>. It reads the name, email, and message fields, builds a subject of “Website inquiry from” plus the name, and assigns <code>window.location.href</code> to a <code>mailto:devforge.cloudportal@gmail.com</code> URL whose <code>subject</code> and <code>body</code> are passed through <code>encodeURIComponent</code>. That opens the visitor’s mail client with the message already filled in. The same address, the phone number, LinkedIn, and the resume download sit beside the form. The footer repeats the email and phone number. Because this is all client-side, it works on both the Netlify site and the GitHub Pages copy.</p>
 
-    <h3>Step 9: Adding light/dark mode with a dynamic logo</h3>
-    <p>
-      To make the site more comfortable to use, especially in low-light environments, I added a light/dark mode toggle.
-      When you click it, the background, text colors, and even the logo switch to match the selected theme. A small
-      JavaScript snippet handles the toggle and saves the preference in <code>localStorage</code>, so the site remembers
-      your choice next time you visit.
-    </p>
+        <h2>Step 8: The “Ask Me Anything” function</h2>
+        <p>Below the contact block, one <code>&lt;details&gt;</code> widget labeled “Ask me anything” posts the question as JSON to <code>/.netlify/functions/ask</code>. The handler in <code>netlify/functions/ask.js</code> reads <code>event.body</code>, then calls the Perplexity chat completions endpoint with <code>Authorization: Bearer ${process.env.PERPLEXITY_API_KEY}</code> and the <code>sonar</code> model. The key lives in the Netlify environment. It is never written into the HTML or the client script. The function returns <code>choices[0].message.content</code> as <code>{ answer }</code>. The browser only paints that string into <code>#answer-output</code>. GitHub Pages cannot run that function, so the widget can answer on the Netlify deployment and fails closed on the static Pages copy.</p>
 
-    <h3>Step 10: Iterating, debugging, and polishing</h3>
-    <ul>
-      <li>Testing navigation across all pages to make sure every link feels natural and consistent.</li>
-      <li>Checking image and asset paths after each structural change to avoid broken links.</li>
-      <li>Using Git commits as checkpoints so any major change can be rolled back safely.</li>
-      <li>Refining wording and layout over time as the site evolves and my experience grows.</li>
-    </ul><h3>Why the "Ask Me Anything" feature is experimental</h3>
-    <ul>
-      <li>
-        On the Netlify deployment of this site, I added an experimental “Ask Me Anything” widget powered by a serverless
-        function and the Perplexity API. The function runs in the background, safely handling the API key and returning answers.
-      </li>
-      <li>
-        GitHub Pages only serves static files and doesn’t support serverless functions, so this widget isn’t active on the
-        GitHub Pages version of my portfolio.
-      </li>
-    </ul>
-    <p>
-      This portfolio isn’t a one-time project—it’s a living representation of my skills. As I learn new tools, ship new
-      projects, and earn new certifications, the site evolves with me.
-    </p>
+        <h2>Step 9: Light and dark mode with a swapped logo</h2>
+        <p>The theme control toggles a <code>dark-mode</code> class on <code>document.body</code>. The stylesheet redefines the CSS custom properties under <code>body.dark-mode</code>, so background, text, borders, and buttons switch without a second stylesheet. The same handler swaps <code>#mode-logo</code> between <code>logo_lightmode_onheader.png</code> and <code>logo_darkmode_onheader.png</code> and flips the button glyph between the sun and moon. The preference is persisted with <code>localStorage.setItem("mode", "dark" | "light")</code> and read on the next load before the first paint sync. Projects, skills, and experience use that same <code>mode</code> key and the same two logo files, so the choice follows the visitor across those pages.</p>
 
-    <hr>
-    <a href="../index.html">&larr; Back to Portfolio</a>
-  </div>
+        <h2>Step 10: Paths, breakpoints, and what I recheck</h2>
+        <p>Most of the breakage I hit was path resolution. From <code>docs/blog/post1.html</code>, a root-relative mental model is wrong: logos, the home page, and the other pages all need the <code>../</code> prefix. Screenshots in the featured grid have to exist as both the WebP and the JPEG named in the <code>&lt;picture&gt;</code> element, or the card shows a broken image. After each structural edit I load the home page, this page, and the projects page at a desktop width and at a phone width and confirm the grids actually hit the breakpoints above, the menu opens, and the theme toggle still swaps the logo.</p>
+        <p>Git commits are the rollback points. If a layout change fights the breakpoints, I revert that commit instead of patching around it.</p>
+
+        <h2>Where it stands</h2>
+        <p>The site is still the files in this repository. The home page leads with websites for small businesses, the featured cards point at live sites, and the IT background stays one click away. When the offer changes, I change the HTML and push. Netlify deploys that push, and the pull request preview is where I read it before it reaches the live URL.</p>
+
+        <p class="back"><a class="btn secondary" href="../index.html">← Back to the home page</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Erik Vigorito · DevForge IT · Orlando &amp; Central Florida</span>
+      <span><a href="mailto:devforge.cloudportal@gmail.com">devforge.cloudportal@gmail.com</a> · <a href="tel:+14079066779">407-906-6779</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var body = document.body;
+      var logo = document.getElementById("mode-logo");
+      var toggle = document.getElementById("mode-toggle");
+      var icon = toggle.querySelector(".icon");
+      function sync() {
+        var dark = body.classList.contains("dark-mode");
+        logo.src = dark ? "../assets/logo_darkmode_onheader.png" : "../assets/logo_lightmode_onheader.png";
+        icon.textContent = dark ? "🌙" : "☀️";
+      }
+      if (localStorage.getItem("mode") === "dark") body.classList.add("dark-mode");
+      sync();
+      toggle.addEventListener("click", function () {
+        body.classList.toggle("dark-mode");
+        localStorage.setItem("mode", body.classList.contains("dark-mode") ? "dark" : "light");
+        sync();
+      });
+      var menuBtn = document.getElementById("menu-toggle");
+      var nav = document.getElementById("site-nav");
+      function setMenu(open) {
+        nav.classList.toggle("open", open);
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+      menuBtn.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+      nav.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+    })();
+  </script>
+</body>
+</html>
