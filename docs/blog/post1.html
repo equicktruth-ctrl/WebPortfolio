@@ -107,41 +107,52 @@
         <h1>How I built this portfolio</h1>
         <p class="meta"><time datetime="2025-10-29">October 29, 2025</time></p>
 
-        <h2>What this site is for</h2>
-        <p>I run DevForge IT. This portfolio is where a small business or an individual can see that I build websites, and that I can also help with the IT around them. The home page leads with that offer. My background is still here, on the experience and skills pages, for anyone who wants it.</p>
+        <h2>Step 1: Clarifying the purpose</h2>
+        <p>Before I touched the markup, I decided what the site had to do. It is the public front for DevForge IT: a website and IT business for small businesses and for individuals who need a site. The home page has to make that offer obvious. Experience and skills stay available for anyone who also wants the IT background, but they are not the first screen.</p>
+        <p>That decision drives the information architecture. The hero, the featured-work grid, and the service cards are the primary path. The bio, this case study, and the contact block sit further down the same page instead of competing with the offer.</p>
 
-        <h2>What I used</h2>
-        <p>The pages are HTML, CSS, and JavaScript. I edit them in Visual Studio Code. Git tracks the changes, and the repository is on GitHub.</p>
-        <p>The live site is on Netlify at erikcloudportal.netlify.app. The same <code>docs</code> folder is also published with GitHub Pages. There is no framework and no build step for the pages themselves.</p>
+        <h2>Step 2: Choosing the stack and the workflow</h2>
+        <p>The pages are static HTML, CSS, and vanilla JavaScript. There is no framework and no build step that compiles the pages. I edit the files in Visual Studio Code. Git is the version control system: each commit is a checkpoint I can inspect or revert. The repository lives on GitHub.</p>
+        <p>The live site is the Netlify deployment at erikcloudportal.netlify.app. Netlify runs continuous deployment from the repository, and each pull request gets its own deploy preview. The same <code>docs/</code> directory is also the GitHub Pages source, published from <code>main</code> at equicktruth-ctrl.github.io/WebPortfolio. GitHub Pages only serves those static files. Anything that needs a serverless function exists only on the Netlify deployment.</p>
 
-        <h2>How the files are organized</h2>
-        <p>The site lives in <code>docs/</code>.</p>
+        <h2>Step 3: Structuring pages and assets</h2>
+        <p>Everything a visitor loads is under <code>docs/</code>, which keeps the published tree separate from the Node tooling at the repository root.</p>
         <ul>
-          <li><code>index.html</code> is the home page: the offer, featured work, services, a short bio, this case study, and contact.</li>
-          <li><code>projects.html</code> loads my public GitHub repositories.</li>
-          <li><code>skills.html</code> and <code>experience.html</code> hold the skills, certifications, and work history.</li>
-          <li><code>blog/post1.html</code> is this page.</li>
-          <li><code>assets/</code> holds the photos, the two header logos, and my resume.</li>
+          <li><code>index.html</code> is the home page: hero, featured work, services, bio, this case study card, the contact form, and the question widget.</li>
+          <li><code>projects.html</code> is the client-side GitHub repository browser.</li>
+          <li><code>skills.html</code> and <code>experience.html</code> hold certifications, tools, and work history.</li>
+          <li><code>blog/post1.html</code> is this page. Because it sits one directory down, its asset and page URLs are prefixed with <code>../</code>.</li>
+          <li><code>assets/</code> holds the screenshots, <code>logo_lightmode_onheader.png</code>, <code>logo_darkmode_onheader.png</code>, the profile photo, and <code>resume.pdf</code>.</li>
         </ul>
-        <p>Outside <code>docs/</code>, <code>netlify/functions/ask.js</code> is the function behind the question box on the home page. <code>server.js</code> is a local Node server I can start with <code>npm start</code>. It is not what the published pages call.</p>
+        <p>Outside that folder, <code>netlify/functions/ask.js</code> is the serverless function the question box calls. <code>server.js</code> is a local Express server started with <code>npm start</code>. The published pages do not call it.</p>
 
-        <h2>The home page</h2>
-        <p>The first screen says “Modern websites for small businesses.” The buttons are Start a project, Call, and See my work. Start a project opens an email. Call uses my phone number. See my work jumps to the featured work.</p>
-        <p>Featured work is a grid of cards. Each card has a screenshot, a one-line description, a link to the live site, and a link to the code where there is a public repository. The three sites are Intuitive Therapy, DevForge IT, and Body Work Therapies. Under that are the service cards, the bio, this blog card, and the contact section.</p>
-        <p>The contact form does not post to a server. The script builds a <code>mailto</code> link to devforge.cloudportal@gmail.com with the name, email, and message filled in, then opens the visitor’s email app. The same address, the phone number, and a link to LinkedIn sit next to the form. The footer repeats the email and phone number.</p>
+        <h2>Step 4: Designing the website-first hero</h2>
+        <p>The hero is a CSS grid, <code>.hero-grid</code>, at <code>1.05fr 0.95fr</code>. The left column is the copy. The headline is “Modern websites for small businesses.” The lead says I design and build mobile-friendly websites and also handle the IT that slows a small team down. Three controls sit in a flex row: “Start a project” is a <code>mailto:</code> link to devforge.cloudportal@gmail.com, “Call” is a <code>tel:</code> link, and “See my work” is an in-page anchor to <code>#work</code>.</p>
+        <p>The right column is a figure that frames a screenshot of the Intuitive Therapy homepage. At the <code>max-width: 900px</code> breakpoint the grid collapses to one column, and under <code>520px</code> those buttons stretch to full width so they stay tappable.</p>
 
-        <h2>Light and dark mode</h2>
-        <p>The sun button toggles a <code>dark-mode</code> class on the page. That class swaps the colors. It also swaps the header logo between <code>logo_lightmode_onheader.png</code> and <code>logo_darkmode_onheader.png</code>. The choice is saved in <code>localStorage</code> under the key <code>mode</code>, so the next visit opens in the same theme. The projects, skills, and experience pages use the same key and the same two logos.</p>
+        <h2>Step 5: The featured work grid, services, and bio</h2>
+        <p>Featured work is a <code>.work-grid</code>. It is one column by default, two columns from <code>760px</code>, and three columns from <code>1040px</code>. Each card is a flex column: a screenshot on top, then the name, a one-line description, a “Visit live site” link with <code>target="_blank"</code> and <code>rel="noopener noreferrer"</code>, and a “View code” link where there is a public repository. The screenshots use a <code>&lt;picture&gt;</code> element so the browser can take the WebP and fall back to the JPEG. The three live sites are Intuitive Therapy, DevForge IT, and Body Work Therapies.</p>
+        <p>Under that, the services section is another grid, <code>repeat(auto-fit, minmax(240px, 1fr))</code>, with website design first, then email and Microsoft 365, Wi-Fi and security, and remote support. The bio is a two-column grid that drops to one column at <code>900px</code>, with the portrait, the short introduction, education, and links to the resume, experience, skills, and LinkedIn.</p>
 
-        <h2>The projects page</h2>
-        <p>The projects page asks GitHub’s public API for my repositories and draws a card for each one, with the name, description, language, and a link to the repository. A menu sorts them by recent updates, stars, or name. One repository is left out of that list on purpose. The page does not link to it.</p>
+        <h2>Step 6: The projects page and the GitHub REST API</h2>
+        <p><code>projects.html</code> does not ship a hardcoded list of repositories. On load it <code>fetch</code>es <code>https://api.github.com/users/equicktruth-ctrl/repos?sort=updated&amp;per_page=100</code> from the browser. The JSON is filtered in page script before anything is rendered: a <code>HIDDEN_REPOS</code> array is compared with <code>repo.name.toLowerCase()</code>, and one repository is dropped from the array. The page never writes that name into the DOM and never links to it.</p>
+        <p>What remains is mapped into cards showing the repository name, description, primary language, star count, fork count, up to three topics, and <code>html_url</code>. A <code>&lt;select&gt;</code> re-sorts the in-memory array by <code>updated_at</code>, <code>stargazers_count</code>, or <code>name</code> without another network request. The card grid uses <code>repeat(auto-fill, minmax(350px, 1fr))</code> and falls back to a single column under <code>768px</code>.</p>
 
-        <h2>Ask me anything</h2>
-        <p>Under the contact section, a collapsed “Ask me anything” box sends the question to <code>/.netlify/functions/ask</code>. That function calls the Perplexity API with the key stored in Netlify, not in the page. The button is on the home page only. It can answer on the Netlify site, where the function is deployed. GitHub Pages only serves the files in <code>docs/</code>, so the same button cannot reach that function there.</p>
+        <h2>Step 7: A contact form that prefills email</h2>
+        <p>There is no form backend. The home page form’s <code>action</code> is a <code>mailto:</code> URL, and the submit handler calls <code>preventDefault</code>. It reads the name, email, and message fields, builds a subject of “Website inquiry from” plus the name, and assigns <code>window.location.href</code> to a <code>mailto:devforge.cloudportal@gmail.com</code> URL whose <code>subject</code> and <code>body</code> are passed through <code>encodeURIComponent</code>. That opens the visitor’s mail client with the message already filled in. The same address, the phone number, LinkedIn, and the resume download sit beside the form. The footer repeats the email and phone number. Because this is all client-side, it works on both the Netlify site and the GitHub Pages copy.</p>
 
-        <h2>What I keep fixing</h2>
-        <p>The home page used to introduce me as if the only reader were a recruiter. I rewrote it so the first thing a visitor sees is the website work. I also had to keep image paths honest after moving files into <code>assets/</code>, and I had to remember that a feature which depends on a Netlify function will not run on a host that only serves static files.</p>
-        <p>The site is still just the files in this repository. When the offer or a page changes, I change the HTML and push.</p>
+        <h2>Step 8: The “Ask Me Anything” function</h2>
+        <p>Below the contact block, one <code>&lt;details&gt;</code> widget labeled “Ask me anything” posts the question as JSON to <code>/.netlify/functions/ask</code>. The handler in <code>netlify/functions/ask.js</code> reads <code>event.body</code>, then calls the Perplexity chat completions endpoint with <code>Authorization: Bearer ${process.env.PERPLEXITY_API_KEY}</code> and the <code>sonar</code> model. The key lives in the Netlify environment. It is never written into the HTML or the client script. The function returns <code>choices[0].message.content</code> as <code>{ answer }</code>. The browser only paints that string into <code>#answer-output</code>. GitHub Pages cannot run that function, so the widget can answer on the Netlify deployment and fails closed on the static Pages copy.</p>
+
+        <h2>Step 9: Light and dark mode with a swapped logo</h2>
+        <p>The theme control toggles a <code>dark-mode</code> class on <code>document.body</code>. The stylesheet redefines the CSS custom properties under <code>body.dark-mode</code>, so background, text, borders, and buttons switch without a second stylesheet. The same handler swaps <code>#mode-logo</code> between <code>logo_lightmode_onheader.png</code> and <code>logo_darkmode_onheader.png</code> and flips the button glyph between the sun and moon. The preference is persisted with <code>localStorage.setItem("mode", "dark" | "light")</code> and read on the next load before the first paint sync. Projects, skills, and experience use that same <code>mode</code> key and the same two logo files, so the choice follows the visitor across those pages.</p>
+
+        <h2>Step 10: Paths, breakpoints, and what I recheck</h2>
+        <p>Most of the breakage I hit was path resolution. From <code>docs/blog/post1.html</code>, a root-relative mental model is wrong: logos, the home page, and the other pages all need the <code>../</code> prefix. Screenshots in the featured grid have to exist as both the WebP and the JPEG named in the <code>&lt;picture&gt;</code> element, or the card shows a broken image. After each structural edit I load the home page, this page, and the projects page at a desktop width and at a phone width and confirm the grids actually hit the breakpoints above, the menu opens, and the theme toggle still swaps the logo.</p>
+        <p>Git commits are the rollback points. If a layout change fights the breakpoints, I revert that commit instead of patching around it.</p>
+
+        <h2>Where it stands</h2>
+        <p>The site is still the files in this repository. The home page leads with websites for small businesses, the featured cards point at live sites, and the IT background stays one click away. When the offer changes, I change the HTML and push. Netlify deploys that push, and the pull request preview is where I read it before it reaches the live URL.</p>
 
         <p class="back"><a class="btn secondary" href="../index.html">← Back to the home page</a></p>
       </div>
