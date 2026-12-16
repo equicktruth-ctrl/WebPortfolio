@@ -453,7 +453,11 @@
           throw new Error('Failed to fetch repositories');
         }
 
-        allRepos = await response.json();
+        // Keep private/low-profile repositories out of the public project list
+        const HIDDEN_REPOS = ['voice-of-a-mengele-twin'];
+        allRepos = (await response.json()).filter(
+          (repo) => !HIDDEN_REPOS.includes(repo.name.toLowerCase())
+        );
 
         document.getElementById('repoCount').textContent =
           `Showing ${allRepos.length} repositories`;
