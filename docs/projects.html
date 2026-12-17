@@ -361,23 +361,43 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="styles/portfolio.css" />
 </head>
 <body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <img id="mode-logo" src="assets/logo_lightmode_onheader.png" alt="" width="38" height="38" />
+      <span>Erik Vigorito<small>DevForge IT</small></span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a class="link" href="index.html#work">Work</a>
+      <a class="link" href="index.html#services">Services</a>
+      <a class="link" href="index.html#about">About</a>
+      <a class="link" href="skills.html">Skills</a>
+      <a class="link" href="experience.html">Experience</a>
+      <a class="link" href="projects.html" aria-current="page">Projects</a>
+      <a class="link" href="index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <a class="btn header-cta" href="index.html#contact">Hire me</a>
+      <button id="mode-toggle" class="icon-btn" type="button" aria-label="Toggle light and dark mode"><span class="icon">☀️</span></button>
+      <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true">☰</span></button>
+    </div>
+  </div>
+</header>
+<picture class="brand-banner">
+  <source media="(max-width: 640px)" srcset="assets/erik-banner-mobile.webp" type="image/webp" />
+  <source media="(max-width: 640px)" srcset="assets/erik-banner-mobile.jpg" type="image/jpeg" />
+  <source srcset="assets/erik-banner.webp" type="image/webp" />
+  <img src="assets/erik-banner.jpg" width="2048" height="768" alt="Erik Vigorito. IT management, web developer, and cybersecurity." />
+</picture>
+<p class="banner-tagline">Founder of DevForge IT · Websites and IT for small businesses</p>
+
+
   <header>
     <div class="header-content">
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="projects.html" class="active">Projects</a>
-        <a href="skills.html">Skills</a>
-        <a href="experience.html">Experience</a>
-        <a href="index.html#about">About</a>
-        <a href="index.html#blog">Blog</a>
-        <a href="index.html#contact">Contact</a>
-        <a href="skills.html#education">Education</a>
-        <button id="mode-toggle" class="mode-toggle" aria-label="Toggle light and dark mode">
-          <span class="icon">☀️</span>
-        </button>
-      </nav>
+      
 
       <div class="projects-hero">
         <h1>My Projects</h1>
@@ -422,7 +442,7 @@
   </div>
 
   <footer>
-    <img id="mode-logo" src="assets/logo_lightmode_onheader.png" alt="Logo" />
+    <img class="footer-mark" src="assets/logo_lightmode_onheader.png" alt="Erik Vigorito logo" width="56" height="56" />
     <div>
       Built with HTML, CSS & JavaScript in VS Code • Deployed via GitHub Pages<br />
       
@@ -595,5 +615,20 @@
       window.setTimeout(revealProjects, 60);
     });
   </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var menuBtn = document.getElementById("menu-toggle");
+  var nav = document.getElementById("site-nav");
+  if (!menuBtn || !nav) return;
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  menuBtn.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+  nav.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
+});
+</script>
 </body>
 </html>

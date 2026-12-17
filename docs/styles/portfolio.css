@@ -1,0 +1,228 @@
+/* Shared banner and header polish. Loaded after each page's own styles. */
+header.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: block;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: #07111f;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+header.site-header .header-inner {
+  width: min(1120px, calc(100% - 2.5rem));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 68px;
+}
+
+header.site-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 750;
+  min-width: 0;
+}
+
+header.site-header .brand small {
+  display: block;
+  font-weight: 500;
+  font-size: 0.78rem;
+  line-height: 1.1;
+  color: #c7d2fe;
+}
+
+header.site-header .nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 0 0 auto;
+}
+
+header.site-header .nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  padding: 0.4rem 0.55rem;
+  margin: 0;
+  border-radius: 8px;
+}
+
+header.site-header .brand img,
+header.site-header #mode-logo {
+  width: 38px;
+  height: 38px;
+  max-width: 38px;
+  min-width: 38px;
+  object-fit: cover;
+  margin: 0;
+  flex: 0 0 38px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+footer img.footer-mark {
+  width: 56px;
+  height: 56px;
+  max-width: 56px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 0.65rem;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+}
+
+header.site-header .nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  flex-wrap: nowrap;
+}
+
+header.site-header .menu-btn { display: none; }
+
+@media (max-width: 900px) {
+  header.site-header .menu-btn { display: inline-grid; }
+  header.site-header .nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 68px;
+    flex-direction: column;
+    align-items: stretch;
+    background: #07111f;
+    padding: 0.75rem 1rem 1rem;
+  }
+  header.site-header .nav.open { display: flex; }
+  header.site-header .header-cta { display: none; }
+}
+
+.site-header .brand,
+.site-header .nav a.link,
+.site-header .brand small {
+  color: #fff;
+}
+
+.site-header .brand small { color: #c7d2fe; }
+
+.site-header .nav a.link:hover,
+.site-header .nav a.link[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffe0b2;
+}
+
+.site-header .icon-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.site-header .header-cta {
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  background: transparent;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 650;
+  padding: 0.4rem 0.9rem;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-header .header-cta:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.brand-banner {
+  display: block;
+  width: 100%;
+  margin: 0;
+  background: #062044;
+}
+
+.brand-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2048 / 768;
+  object-fit: cover;
+  object-position: center;
+}
+
+.banner-tagline {
+  margin: 0;
+  padding: 0.7rem 1rem 0.85rem;
+  background: #062044;
+  color: #f4f8ff;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 640px) {
+  .brand-banner img { aspect-ratio: 1360 / 280; }
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.35rem);
+  letter-spacing: -0.035em;
+}
+
+.hero-grid > * {
+  animation: rise 0.7s ease both;
+}
+
+.hero-grid > :nth-child(2) { animation-delay: 0.12s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.work-card,
+.card,
+.post-card,
+.skill-category,
+.cert-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.work-card:hover,
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(20, 20, 43, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-grid > *,
+  .work-card,
+  .card {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-header .nav {
+    background: #07111f;
+  }
+}
