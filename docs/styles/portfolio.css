@@ -61,10 +61,29 @@ header.site-header .nav a {
   border-radius: 8px;
 }
 
-header.site-header .brand img {
+header.site-header .brand img,
+header.site-header #mode-logo {
   width: 38px;
   height: 38px;
-  border-radius: 10px;
+  max-width: 38px;
+  min-width: 38px;
+  object-fit: cover;
+  margin: 0;
+  flex: 0 0 38px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+footer img.footer-mark {
+  width: 56px;
+  height: 56px;
+  max-width: 56px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 0.65rem;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
 }
 
 header.site-header .nav {

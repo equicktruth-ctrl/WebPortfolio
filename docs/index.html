@@ -235,12 +235,6 @@
     .field input:focus, .field textarea:focus { outline: 3px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
     .form-note { margin-top: .75rem; font-size: .88rem; color: var(--muted); }
 
-    details.ask { margin-top: 2.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.25rem; }
-    details.ask summary { cursor: pointer; font-weight: 650; }
-    #custom-qna-widget { margin-top: 1rem; max-width: 520px; }
-    #question-input { width: 100%; font: inherit; color: var(--text); background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: .7rem .85rem; }
-    #answer-output { margin-top: 1rem; white-space: pre-wrap; min-height: 2rem; color: var(--muted); }
-
     footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; }
     footer a { color: var(--muted); }
@@ -506,19 +500,6 @@
       </div>
     </section>
 
-    <section id="askmeanytime" style="padding-block: 0 3rem;">
-      <div class="wrap">
-        <details class="ask">
-          <summary>Ask me anything (quick Q&amp;A)</summary>
-          <div id="custom-qna-widget">
-            <label for="question-input" class="sr-only">Your question</label>
-            <textarea id="question-input" rows="4" placeholder="Ask a question..."></textarea>
-            <button id="ask-btn" class="btn small" type="button" style="margin-top:.75rem">Ask</button>
-            <div id="answer-output" aria-live="polite"></div>
-          </div>
-        </details>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -570,29 +551,6 @@
         var subject = "Website inquiry from " + name;
         var text = msg + "\n\n" + name + "\n" + email;
         window.location.href = "mailto:devforge.cloudportal@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
-      });
-
-      // Ask me anything
-      async function ask(question) {
-        try {
-          var response = await fetch("/.netlify/functions/ask", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ question: question })
-          });
-          if (!response.ok) throw new Error("API error: " + response.status + " " + response.statusText);
-          var data = await response.json();
-          return data.answer || "No answer received.";
-        } catch (error) {
-          return "Error: " + error.message;
-        }
-      }
-      document.getElementById("ask-btn").addEventListener("click", async function () {
-        var q = document.getElementById("question-input").value.trim();
-        var out = document.getElementById("answer-output");
-        if (!q) { out.textContent = "Please enter a question."; return; }
-        out.textContent = "Thinking...";
-        out.textContent = await ask(q);
       });
     })();
   </script>
