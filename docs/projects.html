@@ -212,6 +212,40 @@
       min-height: 60px;
     }
 
+    .project-description:has(+ .project-quote) {
+      margin-bottom: 10px;
+      min-height: 0;
+    }
+
+    .project-card .project-quote {
+      margin: 0 0 15px;
+      padding: 2px 0 2px 0.75rem;
+      border-left: 3px solid #667eea;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #4b5563;
+    }
+
+    .project-card .project-quote p {
+      margin: 0;
+      color: #6b7280;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .project-card .project-quote footer {
+      display: block;
+      margin: 0.35rem 0 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      font-size: 0.8rem;
+      font-weight: 650;
+      font-style: normal;
+      color: #374151;
+    }
+
     .project-tags {
       display: flex;
       flex-wrap: wrap;
@@ -452,6 +486,30 @@
   <!-- GitHub API Script -->
   <script>
     let allRepos = [];
+    const CLIENT_QUOTES = {
+      'intuitive-therapy': {
+        name: 'Shoshana',
+        business: 'Intuitive Therapy',
+        text: 'Erik built a calm, welcoming website that reflects how I actually work with clients, and he handles our technical updates quickly whenever something comes up.'
+      },
+      'body-work-therapies': {
+        name: 'Juliana',
+        business: 'Body Work Therapies',
+        text: 'Erik built our website from scratch and added an English/Spanish switch so all of my clients can read about my services comfortably on their phone.'
+      }
+    };
+
+    function clientQuoteHtml(repoName) {
+      const entry = CLIENT_QUOTES[String(repoName || '').toLowerCase()];
+      if (!entry) return '';
+      return `
+        <blockquote class="project-quote">
+          <p>${entry.text}</p>
+          <footer>${entry.name}, ${entry.business}</footer>
+        </blockquote>
+      `;
+    }
+
     const languageColors = {
       'JavaScript': '#f1e05a',
       'HTML': '#e34c26',
@@ -519,6 +577,7 @@
         const topicTags = topics.slice(0, 3).map(topic =>
           `<span class="tag">${topic}</span>`
         ).join('');
+        const quoteHtml = clientQuoteHtml(repo.name);
 
         return `
           <div class="project-card">
@@ -529,6 +588,7 @@
               <span class="external-link-icon">↗</span>
             </div>
             <p class="project-description">${description}</p>
+            ${quoteHtml}
             ${topicTags ? `<div class="project-tags">${topicTags}</div>` : ''}
             <div class="project-meta">
               <div class="meta-item">
