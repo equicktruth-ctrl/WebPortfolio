@@ -370,6 +370,96 @@
       border-top: 1px solid #282c34;
     }
 
+    .promo-showcase {
+      max-width: 1200px;
+      margin: 0 auto 2rem;
+      padding: 0 20px;
+    }
+
+    .promo-showcase-card {
+      display: grid;
+      grid-template-columns: minmax(180px, 280px) 1fr;
+      gap: 1.75rem 2rem;
+      align-items: center;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .promo-showcase-media {
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 9 / 16;
+      background: #111827;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.18);
+    }
+
+    .promo-showcase-media video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #111827;
+    }
+
+    .promo-showcase-copy {
+      min-width: 0;
+    }
+
+    .promo-showcase-eyebrow {
+      display: inline-block;
+      margin: 0 0 0.65rem;
+      color: #667eea;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .promo-showcase-copy h2 {
+      margin: 0 0 0.75rem;
+      color: #1f2937;
+      font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .promo-showcase-desc {
+      margin: 0 0 1.25rem;
+      color: #6b7280;
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 38rem;
+    }
+
+    .promo-showcase-cta {
+      width: auto;
+      display: inline-flex;
+    }
+
+    body.dark-mode .promo-showcase-card {
+      background: #2c313c;
+      border-color: #3d4452;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    }
+
+    body.dark-mode .promo-showcase-eyebrow {
+      color: #9aa8f5;
+    }
+
+    body.dark-mode .promo-showcase-copy h2 {
+      color: #fff;
+    }
+
+    body.dark-mode .promo-showcase-desc {
+      color: #c5c9d3;
+    }
+
     @media (max-width: 768px) {
       header {
         flex-direction: column;
@@ -392,6 +482,23 @@
       .projects-controls {
         flex-direction: column;
         align-items: flex-start;
+      }
+
+      .promo-showcase-card {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        padding: 1.25rem;
+      }
+
+      .promo-showcase-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .promo-showcase-desc {
+        max-width: 34rem;
       }
     }
   </style>
@@ -439,6 +546,28 @@
       </div>
     </div>
   </header>
+
+  <section class="promo-showcase" aria-labelledby="promo-showcase-heading">
+    <div class="promo-showcase-card">
+      <div class="promo-showcase-media">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="assets/devforge-promo-poster.jpg"
+          aria-label="DevForge IT promo video: custom small business websites in 30 seconds"
+        >
+          <source src="assets/devforge-promo-vertical.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="promo-showcase-copy">
+        <p class="promo-showcase-eyebrow">Quick Look</p>
+        <h2 id="promo-showcase-heading">Custom Small Business Websites in 30 Seconds</h2>
+        <p class="promo-showcase-desc">Fast, mobile-first custom-coded websites with no templates or monthly builder fees, including bilingual English/Spanish options.</p>
+        <a class="github-btn promo-showcase-cta" href="index.html#contact">Request a quote</a>
+      </div>
+    </div>
+  </section>
 
   <div class="projects-controls">
     <div class="repo-count" id="repoCount">Loading repositories...</div>
