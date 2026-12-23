@@ -464,6 +464,8 @@
       max-width: 1200px;
       margin: 0 auto 2rem;
       padding: 0 20px;
+      display: grid;
+      gap: 1.5rem;
     }
 
     .featured-demo-card {
@@ -495,6 +497,11 @@
       aspect-ratio: 8 / 5;
       object-fit: cover;
       object-position: top center;
+    }
+
+    .featured-demo-media--wide img {
+      aspect-ratio: 1200 / 630;
+      object-position: center;
     }
 
     .featured-demo-copy {
@@ -694,8 +701,8 @@
     </div>
   </header>
 
-  <section class="featured-demo" aria-labelledby="featured-demo-heading">
-    <article class="featured-demo-card">
+  <section class="featured-demo" aria-label="Featured interactive live demos">
+    <article class="featured-demo-card" aria-labelledby="featured-demo-heading">
       <a class="featured-demo-media" href="https://service-booking-quote-app.netlify.app" target="_blank" rel="noopener noreferrer">
         <picture>
           <source type="image/webp" srcset="assets/work-sunstate-home-services.webp" />
@@ -725,6 +732,41 @@
           <span class="tag">EN/ES</span>
         </div>
         <a class="github-btn featured-demo-cta" href="https://service-booking-quote-app.netlify.app" target="_blank" rel="noopener noreferrer">
+          Open interactive demo
+        </a>
+      </div>
+    </article>
+
+    <article class="featured-demo-card" aria-labelledby="featured-cafe-heading">
+      <a class="featured-demo-media featured-demo-media--wide" href="https://cafe-solana-ordering-app.netlify.app/" target="_blank" rel="noopener noreferrer">
+        <picture>
+          <source type="image/webp" srcset="assets/work-cafe-solana.webp" />
+          <img src="assets/work-cafe-solana.jpg" width="1200" height="630" alt="Café Solana featured thumbnail: a warm café storefront with the bilingual ordering demo title and Winter Park, Florida label." />
+        </picture>
+      </a>
+      <div class="featured-demo-copy">
+        <p class="featured-demo-eyebrow">Interactive Live Demo</p>
+        <h2 id="featured-cafe-heading">Café Solana — Bilingual Restaurant &amp; Café Ordering Web App</h2>
+        <p class="featured-demo-desc">
+          Mobile-first bilingual (English/Spanish) restaurant and café ordering web app built with React, TypeScript, and Vite. Features one-tap EN/ES language switching across the full UI and menu, category and dietary filters, item customization modal (sizes, milk, add-ons), pickup and dine-in cart with FL 6.5% tax and tip calculation, demo checkout, and a live order status tracker.
+        </p>
+        <p class="featured-demo-note">
+          Café Solana is a fictional Winter Park café created as an interactive ordering demo. It is a live demo, not a paying client site.
+        </p>
+        <ul class="featured-demo-features">
+          <li>One-tap EN/ES language switching across the full interface and menu.</li>
+          <li>Category and dietary filters for browsing the café menu.</li>
+          <li>Item customization modal for sizes, milk, and add-ons.</li>
+          <li>Pickup and dine-in cart with FL 6.5% tax and tip calculation, plus demo checkout.</li>
+          <li>Live order status tracker after a demo order is placed.</li>
+        </ul>
+        <div class="featured-demo-tags" aria-label="Technologies used">
+          <span class="tag">React</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Vite</span>
+          <span class="tag">EN/ES</span>
+        </div>
+        <a class="github-btn featured-demo-cta" href="https://cafe-solana-ordering-app.netlify.app/" target="_blank" rel="noopener noreferrer">
           Open interactive demo
         </a>
       </div>
