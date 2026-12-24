@@ -460,6 +460,223 @@
       color: #c5c9d3;
     }
 
+    .featured-demo {
+      max-width: 1200px;
+      margin: 0 auto 2rem;
+      padding: 0 20px;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .featured-demo-card {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .featured-demo-media {
+      display: block;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0b1f3a;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.18);
+      line-height: 0;
+    }
+
+    .featured-demo-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      aspect-ratio: 8 / 5;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .featured-demo-media--wide img {
+      aspect-ratio: 1200 / 630;
+      object-position: center;
+    }
+
+    .featured-demo-media--aurelia img {
+      aspect-ratio: 1200 / 692;
+      object-position: top center;
+    }
+
+    .featured-demo-copy {
+      min-width: 0;
+    }
+
+    .featured-demo-eyebrow {
+      display: inline-block;
+      margin: 0 0 0.65rem;
+      color: #667eea;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .featured-demo-copy h2 {
+      margin: 0 0 0.75rem;
+      color: #1f2937;
+      font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .featured-demo-desc {
+      margin: 0 0 1rem;
+      color: #6b7280;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .featured-demo-note {
+      margin: 0 0 1rem;
+      color: #4b5563;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .featured-demo-features {
+      margin: 0 0 1.15rem;
+      padding: 0 0 0 1.15rem;
+      color: #4b5563;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .featured-demo-features li + li {
+      margin-top: 0.55rem;
+    }
+
+    .featured-demo-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 1.15rem;
+    }
+
+    .featured-demo-cta,
+    .featured-demo-cta:hover,
+    .featured-demo-cta:focus,
+    .featured-demo-cta:visited {
+      width: auto;
+      display: inline-flex;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .featured-demo-cta:hover,
+    .featured-demo-cta:focus {
+      transform: none;
+    }
+
+    body.dark-mode .featured-demo-card {
+      background: #2c313c;
+      border-color: #3d4452;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    }
+
+    body.dark-mode .featured-demo-eyebrow {
+      color: #9aa8f5;
+    }
+
+    body.dark-mode .featured-demo-copy h2 {
+      color: #fff;
+    }
+
+    body.dark-mode .featured-demo-desc,
+    body.dark-mode .featured-demo-note,
+    body.dark-mode .featured-demo-features {
+      color: #c5c9d3;
+    }
+
+    body.dark-mode .featured-demo-tags .tag {
+      background: #3a4150;
+      color: #c7d0ff;
+    }
+
+    .featured-section-head {
+      margin: 0.35rem 0 0.15rem;
+    }
+
+    .featured-section-head h2 {
+      margin: 0.2rem 0 0.35rem;
+      color: #1f2937;
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      line-height: 1.25;
+    }
+
+    .featured-section-head p {
+      margin: 0;
+      color: #6b7280;
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+
+    .featured-qa {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem 0.85rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .featured-qa h3 {
+      margin: 0 0 0.75rem;
+      color: #1f2937;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .featured-qa details {
+      border-top: 1px solid #e5e7eb;
+      padding: 0.7rem 0;
+    }
+
+    .featured-qa summary {
+      cursor: pointer;
+      color: #1f2937;
+      font-weight: 650;
+      line-height: 1.45;
+    }
+
+    .featured-qa details p {
+      margin: 0.65rem 0 0.15rem;
+      color: #4b5563;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    body.dark-mode .featured-section-head h2,
+    body.dark-mode .featured-qa h3,
+    body.dark-mode .featured-qa summary {
+      color: #fff;
+    }
+
+    body.dark-mode .featured-section-head p,
+    body.dark-mode .featured-qa details p {
+      color: #c5c9d3;
+    }
+
+    body.dark-mode .featured-qa {
+      background: #2c313c;
+      border-color: #3d4452;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    }
+
+    body.dark-mode .featured-qa details {
+      border-top-color: #3d4452;
+    }
+
     @media (max-width: 768px) {
       header {
         flex-direction: column;
@@ -499,6 +716,26 @@
 
       .promo-showcase-desc {
         max-width: 34rem;
+      }
+
+      .featured-demo-card,
+      .featured-qa {
+        padding: 1.15rem 1.15rem 0.85rem;
+      }
+
+      .featured-demo-card {
+        padding: 1.25rem;
+      }
+
+      .featured-demo-media img {
+        max-height: none;
+      }
+
+      .featured-demo-cta,
+      .featured-demo-cta:hover,
+      .featured-demo-cta:focus,
+      .featured-demo-cta:visited {
+        width: 100%;
       }
     }
   </style>
@@ -546,6 +783,223 @@
       </div>
     </div>
   </header>
+
+  <section class="featured-demo" aria-label="Featured interactive live demos">
+    <div class="featured-section-head">
+      <p class="featured-demo-eyebrow">Technical Engineering &amp; Cybersecurity Tools</p>
+      <h2>Live workbenches for network audit and SOC response.</h2>
+      <p>These two applications sit above the commercial demos because they show the diagnostic, parser, and incident-response work behind the interface.</p>
+    </div>
+
+    <article class="featured-demo-card" aria-labelledby="featured-netpulse-heading">
+      <a class="featured-demo-media" href="https://netpulse-audit.netlify.app/" target="_blank" rel="noopener noreferrer">
+        <picture>
+          <source type="image/webp" srcset="assets/work-netpulse-audit.webp" />
+          <img src="assets/work-netpulse-audit.jpg" width="1200" height="750" alt="NetPulse Audit workbench after a live example.com scan, showing posture score, TLS, header, email-auth, and DNS panels." />
+        </picture>
+      </a>
+      <div class="featured-demo-copy">
+        <p class="featured-demo-eyebrow">Technical Engineering Tool</p>
+        <h2 id="featured-netpulse-heading">NetPulse Audit — Real-Time Network &amp; Security Audit Toolkit</h2>
+        <p class="featured-demo-desc">
+          Real-time full-stack network and security posture workbench powered by Netlify Functions (<code>/api/dns-audit</code>, <code>/api/http-tls-audit</code>, <code>/api/rdap-lookup</code>). Runs live DNS/DoH lookups for A, AAAA, MX, NS, TXT, CAA, and SOA records plus the DNSSEC AD flag, SPF RFC 7208 lookup counting, DMARC/DKIM probing, TLS certificate and cipher inspection, HTTP to HTTPS redirect tracing, security header grading with Nginx, Netlify, Cloudflare, and IIS remediation snippets, RDAP registrar and ASN lookup, and a client-side IPv4 Subnet/CIDR and VLSM VLAN planner with 32-bit binary visualization and Cisco IOS, Linux, and Azure VNet exports.
+        </p>
+        <ul class="featured-demo-features">
+          <li>Live DNS, email-authentication, TLS, redirect, header, and RDAP probes against a public domain.</li>
+          <li>Security header grading with platform-specific remediation snippets.</li>
+          <li>Client-side IPv4 subnet, CIDR, and VLSM VLAN planning with binary visualization and export formats.</li>
+        </ul>
+        <div class="featured-demo-tags" aria-label="NetPulse capabilities">
+          <span class="tag">DNS/DoH</span>
+          <span class="tag">TLS</span>
+          <span class="tag">SPF/DMARC</span>
+          <span class="tag">RDAP</span>
+          <span class="tag">VLSM</span>
+        </div>
+        <a class="github-btn featured-demo-cta" href="https://netpulse-audit.netlify.app/" target="_blank" rel="noopener noreferrer">
+          Open live toolkit
+        </a>
+      </div>
+    </article>
+
+    <div class="featured-qa" aria-labelledby="netpulse-qa-heading">
+      <h3 id="netpulse-qa-heading">Technical Q&amp;A &amp; Architecture</h3>
+      <details>
+        <summary>Are the domain security scans real or simulated?</summary>
+        <p>Every scan executes live serverless probes for DNS over HTTPS, TLS inspection, HTTP hop tracing, and public RDAP. The workbench does not substitute mock scan results, so a recruiter can enter a public company domain and inspect the returned records, certificate details, headers, and registrar data.</p>
+      </details>
+      <details>
+        <summary>How is the scanner protected against SSRF and abuse?</summary>
+        <p>The scanner accepts a public domain name and rejects raw IP literals and localhost. HTTP and TLS probes refuse to connect to private, loopback, link-local, and cloud metadata ranges, and the interface labels the request path as SSRF-guarded and input-sanitized before results are shown.</p>
+      </details>
+      <details>
+        <summary>How do the SPF analyzer and VLSM VLAN planner work?</summary>
+        <p>The SPF analyzer counts DNS-querying mechanisms against the RFC 7208 limit of 10 lookups and reports the qualifier, lookup breakdown, and remediation record. The VLSM planner allocates non-overlapping VLAN subnets from a base CIDR, shows 32-bit binary octets, and exports Cisco IOS, Linux, and Azure VNet configurations.</p>
+      </details>
+    </div>
+
+    <article class="featured-demo-card" aria-labelledby="featured-sentinel-heading">
+      <a class="featured-demo-media" href="https://sentinelgrid-soc.netlify.app/" target="_blank" rel="noopener noreferrer">
+        <picture>
+          <source type="image/webp" srcset="assets/work-sentinelgrid-soc.webp" />
+          <img src="assets/work-sentinelgrid-soc.jpg" width="1200" height="750" alt="SentinelGrid SOC command view with live SIEM telemetry, MITRE ATT&amp;CK blast-radius map, and SOAR containment playbooks." />
+        </picture>
+      </a>
+      <div class="featured-demo-copy">
+        <p class="featured-demo-eyebrow">Cybersecurity Training Tool</p>
+        <h2 id="featured-sentinel-heading">SentinelGrid — SOC Incident Command &amp; Threat Telemetry Workbench</h2>
+        <p class="featured-demo-desc">
+          Interactive Security Operations Center training and telemetry simulator built in React and TypeScript. Features live streaming multi-source SIEM telemetry from Microsoft Entra ID, Endpoint EDR, Edge Firewall/NSG, and DNS/Proxy across 3 switchable multi-stage attack scenarios, a client-side KQL-style pipe query parser, parsed JSON/IOC inspection, an interactive MITRE ATT&amp;CK blast-radius topology map, stateful SOAR containment playbooks with production Azure CLI, Graph, and PowerShell command previews, and an auto-generated Markdown, JSON, and PDF incident post-mortem.
+        </p>
+        <p class="featured-demo-note">
+          SentinelGrid uses simulated enterprise scenarios and no live customer data. It is a training workbench, not a production SOC connected to a real tenant.
+        </p>
+        <ul class="featured-demo-features">
+          <li>Switchable multi-stage scenarios with streaming Entra ID, EDR, firewall, and DNS/proxy telemetry.</li>
+          <li>Client-side KQL-style hunt console with pipe-chained filters, summarize, sort, and take.</li>
+          <li>MITRE ATT&amp;CK blast-radius map, SOAR playbooks, and Markdown/JSON/PDF post-mortem export.</li>
+        </ul>
+        <div class="featured-demo-tags" aria-label="SentinelGrid capabilities">
+          <span class="tag">React</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">KQL</span>
+          <span class="tag">MITRE ATT&amp;CK</span>
+          <span class="tag">SOAR</span>
+        </div>
+        <a class="github-btn featured-demo-cta" href="https://sentinelgrid-soc.netlify.app/" target="_blank" rel="noopener noreferrer">
+          Open live workbench
+        </a>
+      </div>
+    </article>
+
+    <div class="featured-qa" aria-labelledby="sentinel-qa-heading">
+      <h3 id="sentinel-qa-heading">Technical Q&amp;A &amp; Architecture</h3>
+      <details>
+        <summary>How does the KQL-style log hunting console work?</summary>
+        <p>The hunt console runs a client-side query parser against the live telemetry buffer. Analysts can pipe-chain <code>where</code>, <code>contains</code>, <code>==</code> and <code>!=</code>, <code>summarize count() by</code>, <code>sort</code>, and <code>take</code>, then inspect the matching events and parsed JSON fields.</p>
+      </details>
+      <details>
+        <summary>What happens when a SOAR containment playbook runs?</summary>
+        <p>Running a playbook such as host isolation, Entra ID token revocation, or C2 address blocking updates the related MITRE ATT&amp;CK blast-radius nodes to Contained, recalculates MTTD and MTTR, appends a timestamped response-timeline entry, and surfaces the corresponding Azure CLI, PowerShell, or Graph API command preview.</p>
+      </details>
+      <details>
+        <summary>Why use simulated enterprise scenarios?</summary>
+        <p>The three scenarios — Entra ID token theft, ransomware staging, and API key plus DNS tunneling — make the attack chain, telemetry, and response workflow reproducible for training and portfolio review. The simulator uses invented enterprise data and does not connect to a customer tenant.</p>
+      </details>
+    </div>
+
+    <div class="featured-section-head">
+      <p class="featured-demo-eyebrow">Commercial Client Web Apps</p>
+      <h2>Interactive booking, ordering, and clinic demos.</h2>
+      <p>These three live demos show production-style client workflows for home services, café ordering, and aesthetic-clinic scheduling.</p>
+    </div>
+
+    <article class="featured-demo-card" aria-labelledby="featured-demo-heading">
+      <a class="featured-demo-media" href="https://service-booking-quote-app.netlify.app" target="_blank" rel="noopener noreferrer">
+        <picture>
+          <source type="image/webp" srcset="assets/work-sunstate-home-services.webp" />
+          <img src="assets/work-sunstate-home-services.jpg" width="1200" height="750" alt="Desktop homepage of the SunState Home Services interactive demo, with a navy hero, instant-quote call to action, and bilingual EN/ES controls." />
+        </picture>
+      </a>
+      <div class="featured-demo-copy">
+        <p class="featured-demo-eyebrow">Interactive Demo</p>
+        <h2 id="featured-demo-heading">SunState Home Services — Service Business Booking &amp; Instant Quote Web App</h2>
+        <p class="featured-demo-desc">
+          An interactive React, Vite, TypeScript, and Tailwind CSS web application built as a flagship live demo for a fictional Central Florida home-services company covering HVAC, plumbing, and electrical work. The interface is written as a production-style booking flow: quote first, then reserve an arrival window, then keep a calendar invite, all in the browser.
+        </p>
+        <p class="featured-demo-note">
+          SunState Home Services is a fictional demo brand created to show this booking and quoting workflow. It is an interactive demo, not a paying client site.
+        </p>
+        <ul class="featured-demo-features">
+          <li>Dynamic multi-category instant quote calculator for HVAC, plumbing, and electrical work, with property-size scaling, urgency tiers, toggleable add-ons, and live itemized range and duration computation.</li>
+          <li>14-day appointment scheduler with arrival-window selection, Central Florida ZIP-code service-area validation, confirmation code generation, client-side <code>.ics</code> calendar invite export, printable summary, and <code>localStorage</code>-backed demo booking management.</li>
+          <li>Full bilingual English / Spanish (EN/ES) state-driven localization across the entire interface.</li>
+          <li>Mobile-first responsive architecture built with zero templates or monthly builder platforms.</li>
+        </ul>
+        <div class="featured-demo-tags" aria-label="Technologies used">
+          <span class="tag">React</span>
+          <span class="tag">Vite</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Tailwind CSS</span>
+          <span class="tag">EN/ES</span>
+        </div>
+        <a class="github-btn featured-demo-cta" href="https://service-booking-quote-app.netlify.app" target="_blank" rel="noopener noreferrer">
+          Open interactive demo
+        </a>
+      </div>
+    </article>
+
+    <article class="featured-demo-card" aria-labelledby="featured-cafe-heading">
+      <a class="featured-demo-media featured-demo-media--wide" href="https://cafe-solana-ordering-app.netlify.app/" target="_blank" rel="noopener noreferrer">
+        <picture>
+          <source type="image/webp" srcset="assets/work-cafe-solana.webp" />
+          <img src="assets/work-cafe-solana.jpg" width="1200" height="630" alt="Café Solana featured thumbnail: a warm café storefront with the bilingual ordering demo title and Winter Park, Florida label." />
+        </picture>
+      </a>
+      <div class="featured-demo-copy">
+        <p class="featured-demo-eyebrow">Interactive Live Demo</p>
+        <h2 id="featured-cafe-heading">Café Solana — Bilingual Restaurant &amp; Café Ordering Web App</h2>
+        <p class="featured-demo-desc">
+          Mobile-first bilingual (English/Spanish) restaurant and café ordering web app built with React, TypeScript, and Vite. Features one-tap EN/ES language switching across the full UI and menu, category and dietary filters, item customization modal (sizes, milk, add-ons), pickup and dine-in cart with FL 6.5% tax and tip calculation, demo checkout, and a live order status tracker.
+        </p>
+        <p class="featured-demo-note">
+          Café Solana is a fictional Winter Park café created as an interactive ordering demo. It is a live demo, not a paying client site.
+        </p>
+        <ul class="featured-demo-features">
+          <li>One-tap EN/ES language switching across the full interface and menu.</li>
+          <li>Category and dietary filters for browsing the café menu.</li>
+          <li>Item customization modal for sizes, milk, and add-ons.</li>
+          <li>Pickup and dine-in cart with FL 6.5% tax and tip calculation, plus demo checkout.</li>
+          <li>Live order status tracker after a demo order is placed.</li>
+        </ul>
+        <div class="featured-demo-tags" aria-label="Technologies used">
+          <span class="tag">React</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Vite</span>
+          <span class="tag">EN/ES</span>
+        </div>
+        <a class="github-btn featured-demo-cta" href="https://cafe-solana-ordering-app.netlify.app/" target="_blank" rel="noopener noreferrer">
+          Open interactive demo
+        </a>
+      </div>
+    </article>
+
+    <article class="featured-demo-card" aria-labelledby="featured-aurelia-heading">
+      <a class="featured-demo-media featured-demo-media--aurelia" href="https://aurelia-aesthetics-app.netlify.app/" target="_blank" rel="noopener noreferrer">
+        <picture>
+          <source type="image/webp" srcset="assets/work-aurelia-aesthetics.webp" />
+          <img src="assets/work-aurelia-aesthetics.jpg" width="1200" height="692" alt="Desktop homepage of the Aurelia Aesthetics and Wellness live demo, with a cream editorial layout, consultation buttons, and Client View controls." />
+        </picture>
+      </a>
+      <div class="featured-demo-copy">
+        <p class="featured-demo-eyebrow">Interactive Live Demo</p>
+        <h2 id="featured-aurelia-heading">Aurelia Aesthetics &amp; Wellness — Luxury Med Spa &amp; Clinic Platform (Live Demo)</h2>
+        <p class="featured-demo-desc">
+          Editorial medical-luxury web application built for a fictional Winter Park aesthetic clinic, featuring a draggable before/after treatment slider gallery, 3-step interactive treatment finder, VIP monthly membership savings calculator, 4-step provider consultation scheduler (Dr. Elena Vance, MD; Maya Chen, APRN-BC; Sofia Morales, LE), and a one-tap Client View / Clinic Dashboard toggle where confirmed <code>#AUR-XXXX</code> bookings sync immediately for status progression and membership upgrades.
+        </p>
+        <p class="featured-demo-note">
+          Aurelia Aesthetics &amp; Wellness is a fictional Winter Park clinic created as an interactive live demo. It is a live demo, not a paying client site.
+        </p>
+        <ul class="featured-demo-features">
+          <li>Draggable before/after treatment slider gallery for comparing demo clinical photography.</li>
+          <li>3-step interactive treatment finder that matches a goal, concern, and downtime preference to a starting plan.</li>
+          <li>VIP monthly membership savings calculator comparing pay-as-you-go pricing with Glow Essential, Radiance Signature, and Aurelia Reserve.</li>
+          <li>4-step provider consultation scheduler for Dr. Elena Vance, MD; Maya Chen, APRN-BC; and Sofia Morales, LE.</li>
+          <li>One-tap Client View / Clinic Dashboard toggle where confirmed <code>#AUR-XXXX</code> bookings sync immediately for status progression and membership upgrades.</li>
+        </ul>
+        <div class="featured-demo-tags" aria-label="Demo capabilities">
+          <span class="tag">Before/After</span>
+          <span class="tag">Treatment Finder</span>
+          <span class="tag">Memberships</span>
+          <span class="tag">Booking</span>
+          <span class="tag">Clinic Dashboard</span>
+        </div>
+        <a class="github-btn featured-demo-cta" href="https://aurelia-aesthetics-app.netlify.app/" target="_blank" rel="noopener noreferrer">
+          Open interactive demo
+        </a>
+      </div>
+    </article>
+  </section>
 
   <section class="promo-showcase" aria-labelledby="promo-showcase-heading">
     <div class="promo-showcase-card">
