@@ -509,6 +509,11 @@
       object-position: top center;
     }
 
+    .featured-demo-media--atlas img {
+      aspect-ratio: 1280 / 769;
+      object-position: center;
+    }
+
     .featured-demo-copy {
       min-width: 0;
     }
@@ -787,8 +792,62 @@
   <section class="featured-demo" aria-label="Featured interactive live demos">
     <div class="featured-section-head">
       <p class="featured-demo-eyebrow">Technical Engineering &amp; Cybersecurity Tools</p>
-      <h2>Live workbenches for network audit and SOC response.</h2>
-      <p>These two applications sit above the commercial demos because they show the diagnostic, parser, and incident-response work behind the interface.</p>
+      <h2>Live workbenches for Zero Trust architecture, network audit, and SOC response.</h2>
+      <p>These three applications sit above the commercial demos because they show the cloud-architecture, diagnostic, parser, and incident-response work behind the interface.</p>
+    </div>
+
+    <article class="featured-demo-card" aria-labelledby="featured-atlas-heading">
+      <a class="featured-demo-media featured-demo-media--atlas" href="https://zerotrust-atlas.netlify.app/" target="_blank" rel="noopener noreferrer">
+        <picture>
+          <source type="image/webp" srcset="assets/work-zerotrust-atlas.webp" />
+          <img src="assets/work-zerotrust-atlas.jpg" width="1280" height="769" alt="ZeroTrust Atlas LinkedIn card showing the multi-region Azure hub-and-spoke topology, blast-radius telemetry, and Policy Path Tracer on desktop and mobile." />
+        </picture>
+      </a>
+      <div class="featured-demo-copy">
+        <p class="featured-demo-eyebrow">Cloud Architecture Simulator</p>
+        <h2 id="featured-atlas-heading">ZeroTrust Atlas — Multi-Region Azure Zero-Trust Architecture Simulator</h2>
+        <p class="featured-demo-desc">
+          Interactive multi-region Azure hub-and-spoke simulator with a primary hub in East US 2 (<code>10.0.0.0/16</code>) and a Central US warm standby (<code>10.1.0.0/16</code>). The topology models Front Door + WAF, Application Gateway, AKS, Entra ID, Key Vault, and SQL and Blob Storage Private Endpoints. Five injectable breach and outage scenarios drive real-time blast-radius telemetry and a dynamic Zero-Trust posture score mapped to NIST SP 800-207 and CIS Azure Benchmark controls. Remediation is shown as syntax-highlighted Terraform (HCL) and Azure Bicep diffs with live one-click remediation and architecture re-verification. An interactive hop-by-hop Policy &amp; Path Tracer evaluates WAF, NSG, Private Link, and Entra ID RBAC rules on each request path.
+        </p>
+        <p class="featured-demo-note">
+          ZeroTrust Atlas is a client-side architecture simulation. It does not connect to a live Azure tenant, subscription, or customer environment.
+        </p>
+        <ul class="featured-demo-features">
+          <li>Five breach and outage scenarios: Leaked IAM / Service Principal Key, L7 DDoS Spike (480k RPS), Public Storage Container Exposure, Primary Region Failover, and East-West Lateral Movement.</li>
+          <li>Real-time blast-radius telemetry with dynamic Zero-Trust posture scoring mapped to NIST SP 800-207 and CIS Azure Benchmark controls.</li>
+          <li>Syntax-highlighted Terraform (HCL) and Azure Bicep remediation diffs with one-click remediation and architecture re-verification, plus a hop-by-hop Policy &amp; Path Tracer for WAF, NSG, Private Link, and Entra ID RBAC.</li>
+        </ul>
+        <div class="featured-demo-tags" aria-label="ZeroTrust Atlas capabilities">
+          <span class="tag">Azure</span>
+          <span class="tag">Zero Trust</span>
+          <span class="tag">Terraform</span>
+          <span class="tag">Bicep</span>
+          <span class="tag">NIST 800-207</span>
+        </div>
+        <a class="github-btn featured-demo-cta" href="https://zerotrust-atlas.netlify.app/" target="_blank" rel="noopener noreferrer">
+          Open live simulator
+        </a>
+      </div>
+    </article>
+
+    <div class="featured-qa" aria-labelledby="atlas-qa-heading">
+      <h3 id="atlas-qa-heading">Technical Q&amp;A &amp; Architecture</h3>
+      <details>
+        <summary>How does Zero-Trust hub-and-spoke segmentation contain blast radius?</summary>
+        <p>The topology isolates the East US 2 hub (<code>10.0.0.0/16</code>) from the Central US warm standby (<code>10.1.0.0/16</code>). North-south traffic enters through Front Door + WAF and Application Gateway, while SQL and Blob Storage are reached over Private Endpoints rather than public PaaS endpoints. East-west movement is constrained by NSG rules between AKS, SQL, and adjacent subnets. When the East-West Lateral Movement scenario fires, a compromised AKS pod can still scan <code>10.0.2.0/24</code> and <code>10.0.3.0/24</code> if NSGs allow broad VirtualNetwork TCP, which is why the posture score drops and the blast-radius map lights the reachable nodes.</p>
+      </details>
+      <details>
+        <summary>Why replace static service principal secrets with Workload Identity Federation or Managed Identities?</summary>
+        <p>The Leaked IAM / Service Principal Key scenario replays a static client secret for <code>sp-platform-legacy</code> from anomalous ASN 64512. Because Key Vault and Blob still accept client-secret tokens on public control-plane paths, the stolen secret becomes a durable credential. Workload Identity Federation exchanges an OIDC token from an AKS service account for an Entra ID access token without storing a client secret, and Managed Identities bind the credential to the Azure resource itself. Remediation diffs disable secret-based authentication, require federated credentials, and re-verify that the leaked-key path no longer authenticates.</p>
+      </details>
+      <details>
+        <summary>Why use Private Endpoints instead of public service endpoints?</summary>
+        <p>Service endpoints keep PaaS on the public Azure backbone and still depend on firewall allow-lists. Private Endpoints project the service onto a private IP in the hub VNet, so SQL 1433 and Blob traffic stay on Private Link and never traverse the public storage or SQL endpoint. The Public Storage Container Exposure scenario shows the failure mode: if <code>finance-exports</code> is flipped to blob-level public access and the storage account still allows public blob access, anonymous Internet clients can list and read objects even when a private endpoint exists, because the public path remains open. Hardening sets <code>public_network_access_enabled = false</code>, disables nested public items and shared keys, and binds the private DNS zone.</p>
+      </details>
+      <details>
+        <summary>What are the RTO and RPO tradeoffs of active-passive regional failover?</summary>
+        <p>The design is active-passive: East US 2 serves production while Central US stays warm. Baseline telemetry advertises an RTO design of 15 minutes and an RPO design of 5 minutes. When East US 2 health probes fail, Front Door drains the primary origin and shifts traffic to Central US while the SQL geo-replica is promoted. Active-passive costs less than active-active and avoids split-brain writes, but RTO includes probe detection, Front Door failover, AKS scale-out, and replica promotion. RPO is bounded by geo-replication lag. The failover scenario runs those clocks live so a reviewer can inspect recovery time against the data-loss window.</p>
+      </details>
     </div>
 
     <article class="featured-demo-card" aria-labelledby="featured-netpulse-heading">
